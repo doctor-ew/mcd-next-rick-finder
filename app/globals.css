@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0c10;
+  --foreground: #c5c6c7;
+  --portal: #66fcf1;
+  --portal-dark: #45a29e;
+  --neon: #00ff9f;
+  --space-light: #1f2833;
+  --card-bg: #1f2833;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-portal: var(--portal);
+  --color-portal-dark: var(--portal-dark);
+  --color-neon: var(--neon);
+  --color-space: #0b0c10;
+  --color-space-light: #1f2833;
+  --color-card: #1f2833;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* Neon glow utility classes */
+@utility neon-glow {
+  box-shadow: 0 0 8px #66fcf1, 0 0 16px #66fcf1;
+}
+
+@utility portal-border {
+  border: 1px solid #45a29e;
+  box-shadow: 0 0 8px rgba(102, 252, 241, 0.25);
+}
+
+@utility card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Portal spinning animation */
+@keyframes portal-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes portal-pulse {
+  0%, 100% { opacity: 0.8; box-shadow: 0 0 20px #66fcf1, 0 0 40px #66fcf1; }
+  50% { opacity: 1; box-shadow: 0 0 40px #66fcf1, 0 0 80px #66fcf1, 0 0 120px #45a29e; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-portal-pulse {
+  animation: portal-pulse 3s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1f2833 25%, #2a3847 50%, #1f2833 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
 }
